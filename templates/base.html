@@ -9,8 +9,9 @@
   {% block head_scripts %}{% endblock %}
   <script defer src="{{ url_for('static', filename='js/script.js', v='agrirain-home-v9') }}"></script>
 </head>
-<body class="{% if session.get('user_id') %}has-sidebar{% endif %}">
+<body class="{% if session.get('user_id') and request.endpoint != 'home_landing' %}has-sidebar{% endif %}">
   <div class="weather-animation-bg" aria-hidden="true"></div>
+  {% if request.endpoint != 'home_landing' %}
   {% if session.get('user_id') %}
   <aside class="app-sidebar" aria-label="{{ _('Main navigation') }}">
     <a class="brand" href="{{ url_for('home_landing') }}" aria-label="{{ _('AgriRain home') }}">
@@ -19,9 +20,9 @@
     </a>
     <p class="sidebar-label">{{ _('WORKSPACE') }}</p>
     <nav class="sidebar-nav">
-      <a class="sidebar-link{% if request.endpoint == 'home_landing' %} is-active{% endif %}" href="{{ url_for('home_landing') }}"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>{{ _('Home') }}</a>
+      <!-- <a class="sidebar-link{% if request.endpoint == 'home_landing' %} is-active{% endif %}" href="{{ url_for('home_landing') }}"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>{{ _('Home') }}</a> -->
       <a class="sidebar-link{% if request.endpoint == 'home' and not request.args.get('section') %} is-active{% endif %}" href="{{ url_for('home') }}"><span class="nav-icon" aria-hidden="true">▦</span>{{ _('Dashboard') }}</a>
-      <a class="sidebar-link{% if request.endpoint == 'home' and request.args.get('section') == 'forecast' %} is-active{% endif %}" href="{{ url_for('home', section='forecast') }}#forecast"><span class="nav-icon" aria-hidden="true">☁</span>{{ _('District Weather') }}</a>
+      <!-- <a class="sidebar-link{% if request.endpoint == 'home' and request.args.get('section') == 'forecast' %} is-active{% endif %}" href="{{ url_for('home', section='forecast') }}#forecast"><span class="nav-icon" aria-hidden="true">☁</span>{{ _('District Weather') }}</a> -->
       <a class="sidebar-link{% if request.endpoint == 'home' and request.args.get('section') == 'prediction' %} is-active{% endif %}" href="{{ url_for('home', section='prediction') }}#prediction"><span class="nav-icon" aria-hidden="true">◉</span>{{ _('Rainfall Prediction') }}</a>
       <a class="sidebar-link{% if request.endpoint == 'history' %} is-active{% endif %}" href="{{ url_for('history') }}"><span class="nav-icon" aria-hidden="true">▤</span>{{ _('Weather Records') }} / History</a>
       <a class="sidebar-link{% if request.endpoint == 'visualizations' %} is-active{% endif %}" href="{{ url_for('visualizations') }}"><span class="nav-icon" aria-hidden="true">V</span>{{ _('Data Visualization') }}</a>
@@ -47,6 +48,7 @@
       <a href="{{ url_for('login') }}">{{ _('Log in') }}</a><a class="public-register" href="{{ url_for('register') }}">{{ _('Create account') }}</a>
     </div>
   </header>
+  {% endif %}
   {% endif %}
   <section class="language-modal" id="language-modal" role="dialog" aria-modal="true" aria-labelledby="language-modal-title" hidden>
     <button class="language-modal-backdrop" type="button" data-close-language-modal aria-label="{{ _('Close language selector') }}"></button>

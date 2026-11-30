@@ -1094,5 +1094,5 @@ init_db()
 
 if __name__ == "__main__":
     if os.environ.get("AGRIRAIN_OPEN_BROWSER", "1") == "1":
-        threading.Timer(1.0, lambda: webbrowser.open("http://127.0.0.1:5000/login")).start()
+        threading.Timer(1.0, lambda: webbrowser.open("http://127.0.0.1:5000/")).start()
     app.run(debug=False)

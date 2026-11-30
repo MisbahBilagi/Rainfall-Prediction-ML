@@ -2730,8 +2730,8 @@ body:has(.dashboard-page) .live-status { color: #f0f9e9; }
 body:has(.dashboard-page) .weather-hero-content h2 span { color: #ddf4cf; }
 body:has(.dashboard-page) .hero-source { color: #c2dbc0; }
 body:has(.dashboard-page) .district-picker {
-    border-color: rgba(228, 251, 220, .27);
-    background: rgba(8, 43, 28, .43);
+    /* border-color: rgba(228, 251, 220, .27);
+    background: rgba(8, 43, 28, .43); */
 }
 body:has(.dashboard-page) .district-picker input::placeholder { color: #c3d9c2; }
 body:has(.dashboard-page) .district-picker select,
@@ -2947,7 +2947,7 @@ body:has(.history-page) .history-page {
 .district-suggestion:hover,.district-suggestion.is-active { outline: 0; background: linear-gradient(100deg, rgba(198, 244, 119, .22), rgba(198, 244, 119, .1)); color: #e1ffa8; }
 .district-suggestion[aria-selected="true"]::after { float: right; color: #d0f890; content: "✓"; }
 .district-no-results { position: absolute; z-index: 12; top: calc(100% + 9px); right: 0; left: 0; margin: 0; padding: 14px; border: 1px solid rgba(211, 247, 193, .24); border-radius: 13px; background: #205f41; box-shadow: 0 15px 30px rgba(0, 0, 0, .3); color: #eff7eb; font-size: .78rem; }
-.dashboard-page .district-refresh { display: grid; width: 50px; height: 54px; place-items: center; border: 1px solid rgba(206, 246, 156, .32); border-radius: 14px; background: linear-gradient(145deg, #b9ed68, #91d84e); box-shadow: 0 9px 22px rgba(3, 31, 19, .21); color: #193a20; font-size: 1.4rem; }
+.dashboard-page .district-refresh { display: grid; width: 50px; height: 54px; place-items: center; border: 1px solid rgba(206, 246, 156, .32); border-radius: 14px; background: rgba(255, 255, 255, 1); box-shadow: 0 9px 22px rgba(3, 31, 19, .21); color: #193a20; font-size: 1.4rem; }
 .dashboard-page .district-refresh:hover { filter: brightness(1.06); transform: translateY(-1px); }
 @media (max-width: 760px) {
     .workspace-page { width: min(100% - 32px, 680px); padding: 28px 0 95px; }
@@ -3006,7 +3006,7 @@ body:has(.dashboard-page) .weather-hero-card { border:1px solid #d8e7fa; border-
 body:has(.dashboard-page) .weather-hero-topline,body:has(.dashboard-page) .live-status,body:has(.dashboard-page) .weather-location,body:has(.dashboard-page) .current-temp-caption,body:has(.dashboard-page) .condition-line,body:has(.dashboard-page) .hero-high-low,body:has(.dashboard-page) .hero-source { color:#e2efff; }
 body:has(.dashboard-page) .weather-hero-content h2 { color:#fff; }
 body:has(.dashboard-page) .weather-hero-content h2 span { color:#cce4ff; }
-body:has(.dashboard-page) .hero-date { border-color:rgba(255,255,255,.25); background:rgba(10,46,98,.22); color:#fff; }
+body:has(.dashboard-page) .hero-date { color:#fff; }
 body:has(.dashboard-page) .metric-grid { gap:14px; }
 body:has(.dashboard-page) .weather-metric,body:has(.dashboard-page) .profile-card { border:1px solid #e3eaf4; border-radius:17px; background:#fff; box-shadow:0 8px 25px rgba(36,57,91,.055); }
 body:has(.dashboard-page) .metric-label,body:has(.dashboard-page) .weather-metric > strong,body:has(.dashboard-page) .weather-metric > strong small { color:#1d2c47; }
@@ -3667,4 +3667,91 @@ body.has-sidebar .nav-icon { color:#a9bed8; }
     max-height:min(350px,calc(100dvh - 24px));
   }
   .public-header .language-switcher-menu { top:58px; right:12px; bottom:auto; left:auto; }
+}
+
+/* ==================================
+   DASHBOARD COLOR AND SEARCH UPDATE
+================================== */
+
+/* District search bar */
+body:has(.dashboard-page) .district-search-control input[type="search"] {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+body:has(.dashboard-page) .district-search-control input[type="search"]::placeholder {
+    color: #64748b;
+}
+
+body:has(.dashboard-page) .district-search-control input[type="search"]:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    background: #ffffff;
+}
+
+body:has(.dashboard-page) .district-search-icon {
+    stroke: #2563eb;
+}
+
+body:has(.dashboard-page) .district-suggestion-toggle {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+body:has(.dashboard-page) .district-suggestions {
+    background: #ffffff;
+    border: 1px solid #dbe3ef;
+}
+
+body:has(.dashboard-page) .district-suggestion {
+    color: #1e293b;
+}
+
+body:has(.dashboard-page) .district-suggestion:hover,
+body:has(.dashboard-page) .district-suggestion.is-active {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+/* Darker text inside white dashboard cards */
+body:has(.dashboard-page) .prediction-card h2 {
+    color: #172554;
+}
+
+body:has(.dashboard-page) .prediction-card .eyebrow,
+body:has(.dashboard-page) .profile-card .eyebrow {
+    color: #2563eb;
+}
+
+body:has(.dashboard-page) .prediction-intro {
+    color: #475569;
+}
+
+body:has(.dashboard-page) .prediction-empty {
+    color: #475569;
+}
+
+body:has(.dashboard-page) .profile-card-head strong,
+body:has(.dashboard-page) .profile-stats strong {
+    color: #1e293b;
+}
+
+body:has(.dashboard-page) .profile-stats span {
+    color: #64748b;
+}
+
+body:has(.dashboard-page) .metric-footnote {
+    color: #64748b;
+}
+
+body:has(.dashboard-page) .metric-label {
+    color: #334155;
+}
+
+body:has(.dashboard-page) .prediction-note,
+body:has(.dashboard-page) .result-district {
+    color: #475569;
 }
